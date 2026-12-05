@@ -248,6 +248,8 @@ function LandingPage() {
 
       {/* ================= NAVBAR ================= */}
 
+      {/* ================= NAVBAR ================= */}
+
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
@@ -255,7 +257,7 @@ function LandingPage() {
             : "bg-[#fff9f6] border-b border-orange-100"
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-8">
+        <nav className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex flex-nowrap items-center justify-between gap-6">
           {/* LOGO */}
           <Link
             to="/"
@@ -264,46 +266,39 @@ function LandingPage() {
             Vingo
           </Link>
 
-          {/* LINKS + BUTTONS */}
-          <div className="hidden md:flex items-center gap-8 lg:gap-9">
+          {/* NAV LINKS */}
+          <div className="hidden md:flex flex-nowrap items-center justify-center gap-8 lg:gap-14">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="whitespace-nowrap text-[15px] font-semibold text-[#1b1210]/70 hover:text-[#ff4d2d] transition-colors duration-200"
+                className="whitespace-nowrap text-[15px] font-medium text-gray-600 hover:text-[#ff4d2d] transition-colors duration-200"
               >
                 {l.label}
               </a>
             ))}
-
-            <Link
-              to="/signin"
-              className="whitespace-nowrap text-[15px] font-semibold text-[#1b1210] hover:text-[#ff4d2d] transition-colors"
-            >
-              Log in
-            </Link>
-
-            <Link
-              to="/signup"
-              className="whitespace-nowrap bg-[#ff4d2d] text-white px-6 py-2.5 rounded-full text-[15px] font-bold hover:bg-[#e03a1b] transition-colors duration-200"
-            >
-              Get Started
-            </Link>
           </div>
 
-          {/* MOBILE MENU BUTTON */}
+          {/* GET STARTED */}
+          <Link
+            to="/signup"
+            className="hidden md:inline-flex whitespace-nowrap shrink-0 bg-[#ff4d2d] text-white px-7 py-3 rounded-full text-[15px] font-medium hover:bg-[#e03a1b] transition-all"
+          >
+            Get Started
+          </Link>
+
+          {/* MOBILE MENU */}
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            className="md:hidden w-10 h-10 rounded-xl bg-white border border-orange-100 flex items-center justify-center text-[#1b1210]"
+            aria-label="Toggle menu"
+            className="md:hidden ml-auto w-10 h-10 rounded-xl bg-white border border-orange-100 flex items-center justify-center"
           >
             {menuOpen ? <FaTimes /> : <FaBars />}
           </button>
         </nav>
 
-        {/* MOBILE MENU */}
+        {/* MOBILE DROPDOWN */}
         {menuOpen && (
           <div className="md:hidden bg-white border-t border-orange-100 px-6 py-5 shadow-md">
             <div className="flex flex-col gap-4">
@@ -312,24 +307,16 @@ function LandingPage() {
                   key={l.href}
                   href={l.href}
                   onClick={() => setMenuOpen(false)}
-                  className="text-[15px] font-semibold text-[#1b1210]/80 hover:text-[#ff4d2d]"
+                  className="text-[15px] font-medium text-gray-600"
                 >
                   {l.label}
                 </a>
               ))}
 
               <Link
-                to="/signin"
-                onClick={() => setMenuOpen(false)}
-                className="text-[15px] font-semibold text-[#1b1210]/80"
-              >
-                Log in
-              </Link>
-
-              <Link
                 to="/signup"
                 onClick={() => setMenuOpen(false)}
-                className="bg-[#ff4d2d] text-white text-center py-3 rounded-full text-[15px] font-bold"
+                className="bg-[#ff4d2d] text-white text-center py-3 rounded-full text-[15px] font-medium"
               >
                 Get Started
               </Link>
@@ -337,7 +324,6 @@ function LandingPage() {
           </div>
         )}
       </header>
-
       {/* ================= HERO ================= */}
 
       <section
