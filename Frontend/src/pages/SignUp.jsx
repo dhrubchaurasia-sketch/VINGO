@@ -26,7 +26,18 @@ function SignUp() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
+  // Mobile number validation
+  const validateMobile = () => {
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      setErr("Please enter a valid 10-digit mobile number");
+      return false;
+    }
+    return true;
+  };
+
   const handleSignUp = async () => {
+    if (!validateMobile()) return;
+
     try {
       const result = await axios.post(
         `${serverUrl}/api/auth/signup`,
@@ -43,15 +54,15 @@ function SignUp() {
       dispatch(setUserData(result.data));
       setErr("");
 
-      // Signup successful -> Dashboard
       navigate("/home");
-
     } catch (error) {
       setErr(error?.response?.data?.message || "Signup failed");
     }
   };
 
   const handleGoogleAuth = async () => {
+    if (!validateMobile()) return;
+
     try {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(auth, provider);
@@ -70,9 +81,7 @@ function SignUp() {
       dispatch(setUserData(data));
       setErr("");
 
-      // Google signup successful -> Dashboard
       navigate("/home");
-
     } catch (error) {
       console.error("Google Auth Error:", error);
       setErr(error?.response?.data?.message || "Google signup failed");
@@ -131,16 +140,20 @@ function SignUp() {
         {/* Mobile Number */}
         <div className="mb-4">
           <label className="block text-gray-700 font-medium mb-1">
-            Mobile No
+            Mobile No <span className="text-red-500">*</span>
           </label>
           <input
             type="tel"
-            pattern="[0-9]{10}"
-            maxLength="10"
+            inputMode="numeric"
+            maxLength={10}
             className="w-full border rounded-lg px-3 py-2 focus:outline-none"
-            placeholder="Enter your Mobile No."
+            placeholder="Enter your 10-digit mobile number"
             style={{ border: `1px solid ${borderColor}` }}
-            onChange={(e) => setMobile(e.target.value)}
+            onChange={(e) => {
+              const value = e.target.value.replace(/\D/g, "");
+              setMobile(value);
+              setErr("");
+            }}
             value={mobile}
             required
           />
@@ -210,7 +223,7 @@ function SignUp() {
         </button>
 
         {err && (
-          <p className="text-red-500 text-center my-1">*{err}</p>
+          <p className="text-red-500 text-center my-2">*{err}</p>
         )}
 
         {/* Google Signup */}
