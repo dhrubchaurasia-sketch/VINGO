@@ -274,14 +274,14 @@ function LandingPage() {
           <div className="hidden sm:flex items-center gap-6 shrink-0">
             <Link
               to="/signin"
-              className="whitespace-nowrap text-[25px] font-medium text-gray-600 hover:text-[#ff4d2d] transition-colors"
+              className="whitespace-nowrap text-[15px] font-medium text-gray-600 hover:text-[#ff4d2d] transition-colors"
             >
               Log in
             </Link>
 
             <Link
               to="/signup"
-              className="whitespace-nowrap bg-[#ff4d2d] text-white px-6 py-3 rounded-full text-[25px] font-medium hover:bg-[#e03a1b] transition-all duration-200"
+              className="whitespace-nowrap bg-[#ff4d2d] text-white px-6 py-3 rounded-full text-[15px] font-medium hover:bg-[#e03a1b] transition-all duration-200"
             >
               Get Started
             </Link>
@@ -316,7 +316,7 @@ function LandingPage() {
               <Link
                 to="/signin"
                 onClick={() => setMenuOpen(false)}
-                className="text-[25px] font-medium text-gray-600"
+                className="text-[15px] font-medium text-gray-600"
               >
                 Log in
               </Link>
@@ -324,7 +324,7 @@ function LandingPage() {
               <Link
                 to="/signup"
                 onClick={() => setMenuOpen(false)}
-                className="bg-[#ff4d2d] text-white text-center py-3 rounded-full text-[25px] font-medium"
+                className="bg-[#ff4d2d] text-white text-center py-3 rounded-full text-[15px] font-medium"
               >
                 Get Started
               </Link>
