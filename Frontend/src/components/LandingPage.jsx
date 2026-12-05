@@ -78,20 +78,28 @@ const roles = [
 
 const features = [
   {
-    title: "Live delivery tracking",
-    text: "Order status updates reach the customer the moment the shop or delivery partner changes it, powered by Socket.IO.",
+    icon: <FaTruck />,
+    title: "Live Delivery Tracking",
+    text: "Stay updated with every step of your order, from the kitchen to your doorstep.",
+    number: "01",
   },
   {
-    title: "Payments that are verified",
-    text: "Razorpay online payments are verified on the backend, and cash on delivery works just as smoothly.",
+    icon: <FaCreditCard />,
+    title: "Secure & Easy Payments",
+    text: "Choose convenient online payments through Razorpay or simply pay with cash on delivery.",
+    number: "02",
   },
   {
-    title: "Shops near you",
-    text: "Location-based discovery puts the closest kitchens first, grouped by what you feel like eating.",
+    icon: <FaStore />,
+    title: "Discover Nearby Shops",
+    text: "Explore local kitchens and discover food options available around your location.",
+    number: "03",
   },
   {
-    title: "Fast on every screen",
-    text: "A responsive React interface with centralized state keeps carts, orders and dashboards in sync on phone or desktop.",
+    icon: <FaMobileAlt />,
+    title: "Smooth Experience Everywhere",
+    text: "Enjoy a responsive and easy-to-use experience on your mobile, tablet or desktop.",
+    number: "04",
   },
 ];
 
@@ -103,8 +111,8 @@ const trackSteps = [
 ];
 
 const navLinks = [
-  { href: "#how", label: "How it works" },
-  { href: "#roles", label: "For everyone" },
+  { href: "#how", label: "Steps" },
+  { href: "#roles", label: "Roles" },
   { href: "#features", label: "Features" },
 ];
 
@@ -210,7 +218,8 @@ function LandingPage() {
   }, []);
 
   return (
-    <div className="vingo min-h-screen w-full bg-[#fff9f6] text-[#1b1210] overflow-x-hidden">
+    // overflow-x-clip (hidden nahi) taaki sticky navbar sahi kaam kare
+    <div className="vingo min-h-screen w-full bg-[#fff9f6] text-[#1b1210] overflow-x-clip">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap');
 
@@ -239,8 +248,6 @@ function LandingPage() {
 
       {/* ================= NAVBAR ================= */}
 
-      {/* ================= NAVBAR ================= */}
-
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
@@ -250,38 +257,35 @@ function LandingPage() {
       >
         <nav className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-8">
           {/* LOGO */}
-          <Link to="/" className="flex items-center gap-1 shrink-0">
-            <span className="font-display text-3xl font-extrabold tracking-tight text-[#1b1210]">
-              Vingo
-            </span>
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ff4d2d] mt-3" />
+          <Link
+            to="/"
+            className="font-display text-3xl font-extrabold tracking-tight text-[#1b1210] shrink-0"
+          >
+            Vingo
           </Link>
 
-          {/* NAVIGATION LINKS */}
-          <div className="hidden md:flex items-center justify-center gap-8 lg:gap-10 flex-1">
+          {/* LINKS + BUTTONS */}
+          <div className="hidden md:flex items-center gap-8 lg:gap-9">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="whitespace-nowrap text-[15px] font-medium text-gray-600 hover:text-[#ff4d2d] transition-colors duration-200"
+                className="whitespace-nowrap text-[15px] font-semibold text-[#1b1210]/70 hover:text-[#ff4d2d] transition-colors duration-200"
               >
                 {l.label}
               </a>
             ))}
-          </div>
 
-          {/* RIGHT BUTTONS */}
-          <div className="hidden sm:flex items-center gap-6 shrink-0">
             <Link
               to="/signin"
-              className="whitespace-nowrap text-[15px] font-medium text-gray-600 hover:text-[#ff4d2d] transition-colors"
+              className="whitespace-nowrap text-[15px] font-semibold text-[#1b1210] hover:text-[#ff4d2d] transition-colors"
             >
               Log in
             </Link>
 
             <Link
               to="/signup"
-              className="whitespace-nowrap bg-[#ff4d2d] text-white px-6 py-3 rounded-full text-[15px] font-medium hover:bg-[#e03a1b] transition-all duration-200"
+              className="whitespace-nowrap bg-[#ff4d2d] text-white px-6 py-2.5 rounded-full text-[15px] font-bold hover:bg-[#e03a1b] transition-colors duration-200"
             >
               Get Started
             </Link>
@@ -291,8 +295,9 @@ function LandingPage() {
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
-            className="sm:hidden w-10 h-10 rounded-xl bg-white border border-orange-100 flex items-center justify-center text-gray-700"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className="md:hidden w-10 h-10 rounded-xl bg-white border border-orange-100 flex items-center justify-center text-[#1b1210]"
           >
             {menuOpen ? <FaTimes /> : <FaBars />}
           </button>
@@ -300,14 +305,14 @@ function LandingPage() {
 
         {/* MOBILE MENU */}
         {menuOpen && (
-          <div className="sm:hidden bg-white border-t border-orange-100 px-6 py-5 shadow-md">
+          <div className="md:hidden bg-white border-t border-orange-100 px-6 py-5 shadow-md">
             <div className="flex flex-col gap-4">
               {navLinks.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
                   onClick={() => setMenuOpen(false)}
-                  className="text-[15px] font-medium text-gray-600 hover:text-[#ff4d2d]"
+                  className="text-[15px] font-semibold text-[#1b1210]/80 hover:text-[#ff4d2d]"
                 >
                   {l.label}
                 </a>
@@ -316,7 +321,7 @@ function LandingPage() {
               <Link
                 to="/signin"
                 onClick={() => setMenuOpen(false)}
-                className="text-[15px] font-medium text-gray-600"
+                className="text-[15px] font-semibold text-[#1b1210]/80"
               >
                 Log in
               </Link>
@@ -324,7 +329,7 @@ function LandingPage() {
               <Link
                 to="/signup"
                 onClick={() => setMenuOpen(false)}
-                className="bg-[#ff4d2d] text-white text-center py-3 rounded-full text-[15px] font-medium"
+                className="bg-[#ff4d2d] text-white text-center py-3 rounded-full text-[15px] font-bold"
               >
                 Get Started
               </Link>
@@ -407,7 +412,10 @@ function LandingPage() {
 
       {/* ================= HOW IT WORKS ================= */}
 
-      <section id="how" className="max-w-6xl mx-auto px-5 md:px-8 pt-24 pb-6">
+      <section
+        id="how"
+        className="max-w-6xl mx-auto px-5 md:px-8 pt-24 pb-6 scroll-mt-20"
+      >
         <h2 className="font-display max-w-2xl text-4xl md:text-5xl font-extrabold leading-[1.05]">
           Three taps from hungry to happy.
         </h2>
@@ -429,7 +437,10 @@ function LandingPage() {
 
       {/* ================= ROLES ================= */}
 
-      <section id="roles" className="bg-[#1b1210] text-white mt-24 py-24">
+      <section
+        id="roles"
+        className="bg-[#1b1210] text-white mt-24 py-24 scroll-mt-20"
+      >
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <h2 className="font-display max-w-3xl text-4xl md:text-5xl font-extrabold leading-[1.05]">
             One platform, a dashboard for everyone in the loop.
@@ -460,11 +471,11 @@ function LandingPage() {
 
       {/* ================= FEATURES ================= */}
 
-      <section id="features" className="bg-[#fff1e9] mt-24 py-24">
+      <section id="features" className="bg-[#fff1e9] mt-24 py-24 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           {/* Heading */}
           <div className="max-w-2xl mb-14">
-            <span className="inline-block text-sm font-bold tracking-widest uppercase text-[#ff4d2d] mb-4">
+            <span className="inline-block text-sm font-bold tracking-widest uppercase text-[#d93a1c] mb-4">
               Why Choose Vingo?
             </span>
 
@@ -481,32 +492,7 @@ function LandingPage() {
 
           {/* Feature Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {[
-              {
-                icon: <FaTruck />,
-                title: "Live Delivery Tracking",
-                text: "Stay updated with every step of your order, from the kitchen to your doorstep.",
-                number: "01",
-              },
-              {
-                icon: <FaCreditCard />,
-                title: "Secure & Easy Payments",
-                text: "Choose convenient online payments through Razorpay or simply pay with cash on delivery.",
-                number: "02",
-              },
-              {
-                icon: <FaStore />,
-                title: "Discover Nearby Shops",
-                text: "Explore local kitchens and discover food options available around your location.",
-                number: "03",
-              },
-              {
-                icon: <FaMobileAlt />,
-                title: "Smooth Experience Everywhere",
-                text: "Enjoy a responsive and easy-to-use experience on your mobile, tablet or desktop.",
-                number: "04",
-              },
-            ].map((feature) => (
+            {features.map((feature) => (
               <div
                 key={feature.number}
                 className="group bg-white rounded-3xl p-8 md:p-10 border border-orange-100 hover:border-[#ff4d2d]/40 hover:-translate-y-2 hover:shadow-xl hover:shadow-orange-900/5 transition-all duration-300"
@@ -558,11 +544,11 @@ function LandingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
             {/* Brand */}
             <div>
-              <Link to="/" className="inline-flex items-center gap-1">
-                <span className="font-display text-3xl font-extrabold">
-                  Vingo
-                </span>
-                <span className="w-2 h-2 rounded-full bg-[#ff4d2d] mt-3" />
+              <Link
+                to="/"
+                className="font-display text-3xl font-extrabold inline-block"
+              >
+                Vingo
               </Link>
 
               <p className="text-gray-400 mt-5 leading-7 max-w-xs">
@@ -584,24 +570,16 @@ function LandingPage() {
                 >
                   Home
                 </a>
-                <a
-                  href="#how"
-                  className="hover:text-[#ff7a5f] transition-colors"
-                >
-                  How it works
-                </a>
-                <a
-                  href="#roles"
-                  className="hover:text-[#ff7a5f] transition-colors"
-                >
-                  For everyone
-                </a>
-                <a
-                  href="#features"
-                  className="hover:text-[#ff7a5f] transition-colors"
-                >
-                  Features
-                </a>
+
+                {navLinks.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className="hover:text-[#ff7a5f] transition-colors"
+                  >
+                    {l.label}
+                  </a>
+                ))}
               </div>
             </div>
 
