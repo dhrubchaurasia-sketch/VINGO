@@ -148,7 +148,9 @@ function OrderTracker() {
       <ul className="mt-6 flex flex-col gap-4">
         {trackSteps.map((label, i) => (
           <li key={label} className="flex items-center gap-3.5">
-            {i < index && <span className="w-4 h-4 rounded-full bg-[#1b1210]" />}
+            {i < index && (
+              <span className="w-4 h-4 rounded-full bg-[#1b1210]" />
+            )}
             {i === index && (
               <span className="w-4 h-4 rounded-full bg-[#ff4d2d] ring-4 ring-[#ff4d2d]/20" />
             )}
@@ -228,81 +230,97 @@ function LandingPage() {
 
       {/* ================= NAVBAR ================= */}
 
+      {/* ================= NAVBAR ================= */}
+
       <header
-        className={`sticky top-0 z-50 transition-all ${
+        className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-[#fff9f6]/90 backdrop-blur-md border-b border-orange-100"
-            : "bg-transparent border-b border-transparent"
+            ? "bg-[#fff9f6]/95 backdrop-blur-lg shadow-sm border-b border-orange-100"
+            : "bg-[#fff9f6] border-b border-orange-100"
         }`}
       >
-        <nav className="max-w-6xl mx-auto px-5 md:px-8 h-18 flex items-center justify-between">
-          <Link
-            to="/"
-            className="font-display text-3xl font-extrabold flex items-center gap-2"
-          >
-            vingo
+        <nav className="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-1">
+            <span className="font-display text-3xl font-extrabold tracking-tight">
+              Vingo
+            </span>
             <span className="w-2.5 h-2.5 rounded-full bg-[#ff4d2d] mt-3" />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8 text-sm font-semibold">
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-9 text-sm font-semibold text-gray-700">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="hover:text-[#ff4d2d] transition-colors"
+                className="hover:text-[#ff4d2d] transition-colors duration-200"
               >
                 {l.label}
               </a>
             ))}
           </div>
 
+          {/* Auth Buttons */}
           <div className="flex items-center gap-3">
             <Link
               to="/signin"
-              className="hidden sm:block text-sm font-bold px-4 py-2 hover:text-[#ff4d2d] transition-colors"
+              className="hidden sm:block text-sm font-bold px-4 py-2.5 text-[#1b1210] hover:text-[#ff4d2d] transition-colors"
             >
               Log in
             </Link>
 
             <Link
               to="/signup"
-              className="bg-[#1b1210] text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-[#ff4d2d] transition-colors"
+              className="bg-[#ff4d2d] text-white px-6 py-3 rounded-full text-sm font-bold shadow-md shadow-orange-200 hover:bg-[#e03a1b] hover:-translate-y-0.5 transition-all"
             >
-              Sign up
+              Get Started
             </Link>
 
+            {/* Mobile Menu Button */}
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="md:hidden w-10 h-10 rounded-full bg-white border border-orange-100 flex items-center justify-center"
+              className="md:hidden w-10 h-10 rounded-xl bg-white border border-orange-100 flex items-center justify-center text-lg"
             >
               {menuOpen ? <FaTimes /> : <FaBars />}
             </button>
           </div>
         </nav>
 
+        {/* Mobile Menu */}
         {menuOpen && (
-          <div className="md:hidden bg-white border-t border-orange-100 px-5 py-4 flex flex-col">
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setMenuOpen(false)}
-                className="py-3 font-semibold border-b border-orange-50"
-              >
-                {l.label}
-              </a>
-            ))}
+          <div className="md:hidden bg-white border-t border-orange-100 px-6 py-5 shadow-lg">
+            <div className="flex flex-col gap-1">
+              {navLinks.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="py-3 font-semibold text-gray-700 hover:text-[#ff4d2d] border-b border-orange-50"
+                >
+                  {l.label}
+                </a>
+              ))}
 
-            <Link
-              to="/signin"
-              className="py-3 font-semibold text-[#ff4d2d]"
-              onClick={() => setMenuOpen(false)}
-            >
-              Log in
-            </Link>
+              <Link
+                to="/signin"
+                onClick={() => setMenuOpen(false)}
+                className="py-3 font-semibold text-gray-700"
+              >
+                Log in
+              </Link>
+
+              <Link
+                to="/signup"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 text-center bg-[#ff4d2d] text-white py-3 rounded-full font-bold"
+              >
+                Create Account
+              </Link>
+            </div>
           </div>
         )}
       </header>
@@ -473,18 +491,116 @@ function LandingPage() {
 
       {/* ================= FOOTER ================= */}
 
-      <footer className="max-w-6xl mx-auto px-5 md:px-8 pt-16 pb-12 flex flex-wrap items-start justify-between gap-8 text-sm text-gray-500">
-        <div>
-          <p className="font-display text-2xl font-extrabold text-[#1b1210]">
-            vingo
-          </p>
-          <p className="mt-2">Built with React, Node.js, Express and MongoDB.</p>
-        </div>
+      {/* ================= FOOTER ================= */}
 
-        <div className="flex flex-col gap-1.5">
-          <p>India</p>
-          <p>+91(8787021382)</p>
-          <p>support@vingo.com</p>
+      <footer className="bg-[#1b1210] text-white mt-24">
+        <div className="max-w-7xl mx-auto px-5 md:px-8 pt-16 pb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+            {/* Brand */}
+            <div>
+              <Link to="/" className="inline-flex items-center gap-1">
+                <span className="font-display text-3xl font-extrabold">
+                  Vingo
+                </span>
+                <span className="w-2 h-2 rounded-full bg-[#ff4d2d] mt-3" />
+              </Link>
+
+              <p className="text-gray-400 mt-5 leading-7 max-w-xs">
+                Your favourite food, from your favourite local kitchens,
+                delivered right to your doorstep.
+              </p>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h3 className="font-display text-lg font-bold mb-5">
+                Quick Links
+              </h3>
+
+              <div className="flex flex-col gap-3 text-gray-400">
+                <a
+                  href="#top"
+                  className="hover:text-[#ff7a5f] transition-colors"
+                >
+                  Home
+                </a>
+                <a
+                  href="#how"
+                  className="hover:text-[#ff7a5f] transition-colors"
+                >
+                  How it works
+                </a>
+                <a
+                  href="#roles"
+                  className="hover:text-[#ff7a5f] transition-colors"
+                >
+                  For everyone
+                </a>
+                <a
+                  href="#features"
+                  className="hover:text-[#ff7a5f] transition-colors"
+                >
+                  Features
+                </a>
+              </div>
+            </div>
+
+            {/* Account */}
+            <div>
+              <h3 className="font-display text-lg font-bold mb-5">
+                Your Account
+              </h3>
+
+              <div className="flex flex-col gap-3 text-gray-400">
+                <Link
+                  to="/signin"
+                  className="hover:text-[#ff7a5f] transition-colors"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/signup"
+                  className="hover:text-[#ff7a5f] transition-colors"
+                >
+                  Create Account
+                </Link>
+                <Link
+                  to="/signup"
+                  className="hover:text-[#ff7a5f] transition-colors"
+                >
+                  Become a Partner
+                </Link>
+              </div>
+            </div>
+
+            {/* Contact */}
+            <div>
+              <h3 className="font-display text-lg font-bold mb-5">
+                Get in Touch
+              </h3>
+
+              <div className="flex flex-col gap-4 text-gray-400">
+                <p>India</p>
+                <p>+91 8787021382</p>
+                <a
+                  href="mailto:support@vingo.com"
+                  className="hover:text-[#ff7a5f] transition-colors"
+                >
+                  support@vingo.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Footer */}
+          <div className="border-t border-white/10 mt-14 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+            <p>© {new Date().getFullYear()} Vingo. All rights reserved.</p>
+
+            <p>
+              Made with <span className="text-[#ff4d2d]">♥</span> for food
+              lovers.
+            </p>
+          </div>
         </div>
       </footer>
     </div>
