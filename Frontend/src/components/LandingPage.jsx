@@ -2,7 +2,16 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-import { FaArrowRight, FaBars, FaTimes, FaMapMarkerAlt } from "react-icons/fa";
+import {
+  FaArrowRight,
+  FaBars,
+  FaTimes,
+  FaMapMarkerAlt,
+  FaTruck,
+  FaCreditCard,
+  FaStore,
+  FaMobileAlt,
+} from "react-icons/fa";
 
 /* ------------------------------------------------------------------ */
 /* DATA                                                                */
@@ -230,8 +239,6 @@ function LandingPage() {
 
       {/* ================= NAVBAR ================= */}
 
-      {/* ================= NAVBAR ================= */}
-
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
@@ -452,23 +459,77 @@ function LandingPage() {
 
       {/* ================= FEATURES ================= */}
 
-      <section
-        id="features"
-        className="max-w-6xl mx-auto px-5 md:px-8 pt-24 pb-6"
-      >
-        <h2 className="font-display max-w-2xl text-4xl md:text-5xl font-extrabold leading-[1.05]">
-          Built for the whole delivery, not just the checkout.
-        </h2>
+      <section id="features" className="bg-[#fff1e9] mt-24 py-24">
+        <div className="max-w-6xl mx-auto px-5 md:px-8">
+          {/* Heading */}
+          <div className="max-w-2xl mb-14">
+            <span className="inline-block text-sm font-bold tracking-widest uppercase text-[#ff4d2d] mb-4">
+              Why Choose Vingo?
+            </span>
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-14">
-          {features.map((f) => (
-            <div key={f.title} className="py-7 border-t-2 border-[#1b1210]">
-              <h3 className="font-display mb-2 text-2xl font-bold">
-                {f.title}
-              </h3>
-              <p className="text-gray-500">{f.text}</p>
-            </div>
-          ))}
+            <h2 className="font-display text-4xl md:text-5xl font-extrabold leading-tight">
+              Everything you need for a
+              <span className="text-[#ff4d2d]"> better food experience.</span>
+            </h2>
+
+            <p className="text-gray-500 text-lg mt-5 leading-8">
+              From placing your order to reaching your doorstep, we make every
+              step simple, smooth and reliable.
+            </p>
+          </div>
+
+          {/* Feature Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {[
+              {
+                icon: <FaTruck />,
+                title: "Live Delivery Tracking",
+                text: "Stay updated with every step of your order, from the kitchen to your doorstep.",
+                number: "01",
+              },
+              {
+                icon: <FaCreditCard />,
+                title: "Secure & Easy Payments",
+                text: "Choose convenient online payments through Razorpay or simply pay with cash on delivery.",
+                number: "02",
+              },
+              {
+                icon: <FaStore />,
+                title: "Discover Nearby Shops",
+                text: "Explore local kitchens and discover food options available around your location.",
+                number: "03",
+              },
+              {
+                icon: <FaMobileAlt />,
+                title: "Smooth Experience Everywhere",
+                text: "Enjoy a responsive and easy-to-use experience on your mobile, tablet or desktop.",
+                number: "04",
+              },
+            ].map((feature) => (
+              <div
+                key={feature.number}
+                className="group bg-white rounded-3xl p-8 md:p-10 border border-orange-100 hover:border-[#ff4d2d]/40 hover:-translate-y-2 hover:shadow-xl hover:shadow-orange-900/5 transition-all duration-300"
+              >
+                <div className="flex items-center justify-between mb-8">
+                  <div className="w-14 h-14 rounded-2xl bg-[#fff1e9] text-[#ff4d2d] flex items-center justify-center text-2xl group-hover:bg-[#ff4d2d] group-hover:text-white transition-all duration-300">
+                    {feature.icon}
+                  </div>
+
+                  <span className="font-display text-4xl font-extrabold text-orange-100 group-hover:text-orange-200 transition-colors">
+                    {feature.number}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-2xl font-bold mb-3">
+                  {feature.title}
+                </h3>
+
+                <p className="text-gray-500 leading-7">{feature.text}</p>
+
+                <div className="mt-7 w-12 h-1 rounded-full bg-[#ff4d2d] group-hover:w-20 transition-all duration-300" />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -489,7 +550,6 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* ================= FOOTER ================= */}
 
       {/* ================= FOOTER ================= */}
 
