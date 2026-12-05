@@ -313,7 +313,7 @@ function LandingPage() {
         id="top"
         className="max-w-6xl mx-auto px-5 md:px-8 pt-10 pb-20 md:pt-14 md:pb-24 flex flex-wrap items-center gap-14"
       >
-        <div className="flex-1 basis-[460px] min-w-0">
+        <div className="flex-1 basis-115 min-w-0">
           <p
             className="rise inline-flex items-center gap-2 bg-white border border-orange-100 rounded-full pl-2 pr-4 py-1.5 text-sm font-semibold"
             style={{ animationDelay: "0ms" }}
@@ -363,7 +363,7 @@ function LandingPage() {
         </div>
 
         <div
-          className="rise flex-1 basis-[320px] min-w-0 flex justify-center"
+          className="rise flex-1 basis-115 min-w-0 flex justify-center"
           style={{ animationDelay: "260ms" }}
         >
           <OrderTracker />
