@@ -239,45 +239,99 @@ function LandingPage() {
 
       {/* ================= NAVBAR ================= */}
 
-      <nav className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
-        {/* LOGO */}
-        <Link to="/" className="flex items-center gap-1 shrink-0">
-          <span className="font-display text-3xl font-extrabold tracking-tight">
-            Vingo
-          </span>
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ff4d2d] mt-3" />
-        </Link>
+      {/* ================= NAVBAR ================= */}
 
-        {/* NAV LINKS */}
-        <div className="hidden md:flex items-center gap-10">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-medium text-gray-700 hover:text-[#ff4d2d] transition-colors duration-200"
+      <header
+        className={`sticky top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#fff9f6]/95 backdrop-blur-lg shadow-sm border-b border-orange-100"
+            : "bg-[#fff9f6] border-b border-orange-100"
+        }`}
+      >
+        <nav className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-8">
+          {/* LOGO */}
+          <Link to="/" className="flex items-center gap-1 shrink-0">
+            <span className="font-display text-3xl font-extrabold tracking-tight text-[#1b1210]">
+              Vingo
+            </span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ff4d2d] mt-3" />
+          </Link>
+
+          {/* NAVIGATION LINKS */}
+          <div className="hidden md:flex items-center justify-center gap-8 lg:gap-10 flex-1">
+            {navLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="whitespace-nowrap text-[15px] font-medium text-gray-600 hover:text-[#ff4d2d] transition-colors duration-200"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+
+          {/* RIGHT BUTTONS */}
+          <div className="hidden sm:flex items-center gap-6 shrink-0">
+            <Link
+              to="/signin"
+              className="whitespace-nowrap text-[15px] font-medium text-gray-600 hover:text-[#ff4d2d] transition-colors"
             >
-              {l.label}
-            </a>
-          ))}
-        </div>
+              Log in
+            </Link>
 
-        {/* AUTH BUTTONS */}
-        <div className="flex items-center gap-6 shrink-0">
-          <Link
-            to="/signin"
-            className="text-sm font-medium text-gray-700 hover:text-[#ff4d2d] transition-colors"
-          >
-            Log in
-          </Link>
+            <Link
+              to="/signup"
+              className="whitespace-nowrap bg-[#ff4d2d] text-white px-6 py-3 rounded-full text-[15px] font-medium hover:bg-[#e03a1b] transition-all duration-200"
+            >
+              Get Started
+            </Link>
+          </div>
 
-          <Link
-            to="/signup"
-            className="bg-[#ff4d2d] text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#e03a1b] transition-all"
+          {/* MOBILE MENU BUTTON */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Toggle menu"
+            className="sm:hidden w-10 h-10 rounded-xl bg-white border border-orange-100 flex items-center justify-center text-gray-700"
           >
-            Get Started
-          </Link>
-        </div>
-      </nav>
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+        </nav>
+
+        {/* MOBILE MENU */}
+        {menuOpen && (
+          <div className="sm:hidden bg-white border-t border-orange-100 px-6 py-5 shadow-md">
+            <div className="flex flex-col gap-4">
+              {navLinks.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="text-[15px] font-medium text-gray-600 hover:text-[#ff4d2d]"
+                >
+                  {l.label}
+                </a>
+              ))}
+
+              <Link
+                to="/signin"
+                onClick={() => setMenuOpen(false)}
+                className="text-[15px] font-medium text-gray-600"
+              >
+                Log in
+              </Link>
+
+              <Link
+                to="/signup"
+                onClick={() => setMenuOpen(false)}
+                className="bg-[#ff4d2d] text-white text-center py-3 rounded-full text-[15px] font-medium"
+              >
+                Get Started
+              </Link>
+            </div>
+          </div>
+        )}
+      </header>
 
       {/* ================= HERO ================= */}
 
