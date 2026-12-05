@@ -4,7 +4,6 @@ import genToken from "../utils/token.js";
 import { sendOtpEmail } from "../utils/mail.js";
 import crypto from "crypto";
 
-
 //   naya code
 export const getCurrentUser = async (req, res) => {
   try {
@@ -25,23 +24,20 @@ export const getCurrentUser = async (req, res) => {
 };
 export const signUp = async (req, res) => {
   try {
-    const { fullName, email, password, mobile, role } = req.body;
+    const { fullName, password, mobile, role } = req.body;
+    const email = req.body.email?.trim().toLowerCase();
 
-    console.log("========== SIGNUP REQUEST ==========");
-    console.log("Request Body:", req.body);
-    console.log("Full Name:", fullName);
-    console.log("Email:", email);
-    console.log("Mobile:", mobile);
-    console.log("Role:", role);
-
-    let user = await User.findOne({ email });
-
-    console.log("Searching Email:", email);
-    console.log("Found User:", user);
-
-    if (user) {
+    if (!email) {
       return res.status(400).json({
-        message: "User already exist.",
+        message: "Email is required.",
+      });
+    }
+
+    const existingUser = await User.findOne({ email });
+
+    if (existingUser) {
+      return res.status(409).json({
+        message: "User already exists. Please login.",
       });
     }
 
@@ -51,37 +47,32 @@ export const signUp = async (req, res) => {
       });
     }
 
-    if (!/^[0-9]{10}$/.test(mobile)) {
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
       return res.status(400).json({
-        message: "Mobile no must be at least 10 digits.",
+        message: "Please enter a valid 10-digit mobile number.",
       });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    user = await User.create({
+    const user = await User.create({
       fullName,
       email,
-      role,
-      mobile,
       password: hashedPassword,
-    });
-
-    console.log("New User Created:", user);
-
-    const token = await genToken(user._id);
-
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-      path: "/",
+      mobile,
+      role,
     });
 
     return res.status(201).json(user);
   } catch (error) {
-    console.error("Signup Error:", error);
+    console.log("Signup Error:", error);
+
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "User already exists. Please login.",
+      });
+    }
+
     return res.status(500).json({
       message: `Sign up error: ${error.message}`,
     });
